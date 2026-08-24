@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/buffalo", "destination": "/services.html#buffalocal", "permanent": false }
+  ]
+}

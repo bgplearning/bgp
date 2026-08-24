@@ -7,20 +7,14 @@
 <link rel="icon" type="image/png" href="images/bgp-logo-favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,600;8..60,1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#003D5B">
-<link rel="canonical" href="https://bgplearning.com/services.html">
-<meta property="og:title" content="Services — BGP Learning">
-<meta property="og:description" content="Curriculum Development. Instructional Design. AI Simulations.">
-<meta property="og:url" content="https://bgplearning.com/services.html">
-<meta property="og:type" content="website">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+
 <header>
   <nav class="nav" aria-label="Primary">
-    <a class="logo" href="index.html"><img decoding="async" width="120" height="160" src="images/bgp-logo-nav.png" alt="BGP Learning brain logo">BGP<span>&nbsp;Learning</span></a>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="navlinks" aria-label="Menu">&#9776;</button>
+    <a class="logo" href="index.html"><img src="images/bgp-logo-nav.png" alt="BGP Learning brain logo">BGP<span>&nbsp;Learning</span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="navlinks" onclick="const l=document.getElementById('navlinks');this.setAttribute('aria-expanded',l.classList.toggle('open'));">&#9776;</button>
     <ul class="nav-links" id="navlinks">
       <li><a class="active" href="services.html">Services</a></li>
       
@@ -32,7 +26,7 @@
   </nav>
 </header>
 
-<main id="main">
+<main>
 <section class="page-hero">
   <div class="wrap">
     <span class="eyebrow">What We Offer</span>
@@ -71,13 +65,48 @@
     <p style="margin-top:36px"><a class="btn btn-primary" href="index.html#contact">Tell us what you're working on!</a></p>
   </div>
 </section>
+
+<div class="dots lg center" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<section class="band alt" id="buffalocal">
+  <div class="wrap">
+    <span class="eyebrow">Local &middot; Buffalo, NY</span>
+    <h2>BuffaLocal Business Offerings</h2>
+    <p class="lede">BuffaLocal Business Offerings bring the same AI expertise we use with universities and healthcare systems to Buffalo's small business community, minus the agency price tag. If you are a local business owner curious about where AI could actually save you time, this is built for you: practical, right sized help, not an enterprise contract.</p>
+    <div class="card-grid" style="margin-top:48px">
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">One-time</span>
+          <h3>AI Efficiency Consult</h3>
+          <p class="price">$750</p>
+          <p>A half-day workflow walkthrough plus a written report with two to three specific, ready-to-use recommendations for where AI tools can save real time.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">Setup + Monthly</span>
+          <h3>Custom Chatbot Build</h3>
+          <p class="price">$500<span style="font-size:.45em;font-weight:600"> + $35/mo hosting</span></p>
+          <p>A branded chatbot built and configured for your business, including prompt design, knowledge base setup, embedding on your existing site, and ongoing hosting with light maintenance after launch. Includes one round of revisions after initial delivery; additional changes billed separately.</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <span class="tag">One-time</span>
+          <h3>Custom Prompt Build</h3>
+          <p class="price">$850</p>
+          <p>Prompt design and configuration for a chatbot on a platform you already have. Includes two rounds of revisions after initial delivery; additional changes billed separately.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div class="foot-brand">
-        <a class="logo" href="index.html" style="color:var(--paper)"><img decoding="async" width="120" height="160" src="images/bgp-logo-nav.png" alt="" style="height:40px">BGP<span>&nbsp;Learning</span></a>
+        <a class="logo" href="index.html" style="color:var(--paper)"><img src="images/bgp-logo-nav.png" alt="" style="height:40px">BGP<span>&nbsp;Learning</span></a>
         <p>Where ideas become learning experiences.</p>
       </div>
       <ul class="foot-links">
@@ -92,7 +121,6 @@
     <div class="foot-legal"><span>© 2026 BGP Learning, LLC</span><span></span></div>
   </div>
 </footer>
-<script src="site.js" defer></script>
-<script src="lightbox.js" defer></script>
+<script src="lightbox.js"></script>
 </body>
 </html>

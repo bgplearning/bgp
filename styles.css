@@ -6,7 +6,7 @@
 :root{
   --ink:#003D5B; --ink-soft:#30638E;
   --paper:#FBF9F4; --paper-mid:#F0EBE0;
-  --berry:#D1495B; --berry-a11y:#CE3D50; --gold:#EDAE49; --teal:#00798C;
+  --berry:#D1495B; --berry-a11y:#CE3D50; --gold:#EDAE49; --teal:#007587;
   --line:#D8D0C0;
   --font-display:'Bricolage Grotesque',sans-serif;
   --font-body:'Source Serif 4',Georgia,serif;
@@ -14,18 +14,14 @@
   --w:1100px; --w-text:680px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-/* skip link for keyboard users — visually hidden until focused */
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--ink);color:var(--paper);font-family:var(--font-display);font-weight:600;padding:12px 20px;border-radius:0 0 6px 0;text-decoration:none}
-.skip-link:focus{left:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 body{font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
-img{max-width:100%;height:auto;display:block}
+img{max-width:100%;display:block}
 a{color:inherit}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
 .eyebrow{font-family:var(--font-mono);font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:14px}
 .dark .eyebrow{color:var(--gold)}
@@ -48,7 +44,7 @@ span.todo{display:inline-block}
 .dots{display:flex;gap:8px;margin:18px 0;align-items:center}
 .dots i{width:12px;height:12px;border-radius:50%;display:block}
 .dots.lg i{width:16px;height:16px}
-.dots.sm i{width:8px;height:8px}
+.dots.sm i{width:8px;height:8px;gap:6px}
 .dots.center{justify-content:center;margin:32px auto}
 .dots i:nth-child(1){background:var(--teal)}
 .dots i:nth-child(2){background:var(--berry)}
@@ -109,7 +105,6 @@ section.band.dark{background:var(--ink);color:var(--paper)}
 .cred-item .big{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gold);display:block;line-height:1.1}
 .cred-item .small{font-size:.92rem;opacity:.85;margin-top:6px;display:block}
 .cred-item a{color:inherit}
-a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2px}
 @media (max-width:800px){.cred-grid{grid-template-columns:repeat(2,1fr)}}
 
 /* service grid */
@@ -173,19 +168,19 @@ a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:2
 .signup h2{margin:0 auto}
 .signup .lede{margin:18px auto 0}
 .signup-form{margin:36px auto 0;display:flex;gap:12px;max-width:520px;flex-wrap:wrap;justify-content:center}
-.signup-form input[type="email"]{flex:1;min-width:240px;font-family:var(--font-body);font-size:1rem;padding:14px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
-.signup-form input[type="email"]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.signup-form input[type=email]{flex:1;min-width:240px;font-family:var(--font-body);font-size:1rem;padding:14px 18px;border:2px solid var(--ink);border-radius:6px;background:var(--paper);color:var(--ink)}
+.signup-form input[type=email]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .signup .consent{margin-top:18px;font-size:.85rem;opacity:.75;display:flex;gap:10px;align-items:flex-start;justify-content:center;max-width:480px;margin-left:auto;margin-right:auto;text-align:left}
 .signup .consent input{margin-top:4px}
 
 /* footer */
 footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:0}
 .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-.foot-brand p{font-size:.88rem;opacity:.8;margin-top:10px;max-width:26em}
+.foot-brand p{font-size:.88rem;opacity:.7;margin-top:10px;max-width:26em}
 .foot-links{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
-.foot-links a{font-size:.9rem;opacity:.88;text-decoration:none}
+.foot-links a{font-size:.9rem;opacity:.8;text-decoration:none}
 .foot-links a:hover{opacity:1}
-.foot-legal{margin-top:36px;padding-top:24px;border-top:1px solid rgba(251,249,244,.15);font-size:.8rem;opacity:.78;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot-legal{margin-top:36px;padding-top:24px;border-top:1px solid rgba(251,249,244,.15);font-size:.8rem;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 
 /* prose blocks (detail pages) */
 .prose{max-width:var(--w-text);margin-top:32px}
@@ -194,15 +189,11 @@ footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:0
 .backlink{font-family:var(--font-display);font-weight:600;font-size:.9rem;text-decoration:none;color:var(--berry-a11y)}
 
 
-/* keyboard focus for lightbox trigger images */
-.card-thumb img:focus-visible,[data-lightbox]:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-
 /* lightbox (site-wide, for any .card-thumb / feature image marked data-lightbox) */
 .lightbox-overlay{position:fixed;inset:0;background:rgba(0,25,37,.92);z-index:999;display:none;align-items:center;justify-content:center;padding:40px;cursor:zoom-out}
 .lightbox-overlay.open{display:flex}
 .lightbox-overlay img{max-width:100%;max-height:100%;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .lightbox-close{position:fixed;top:20px;right:28px;color:var(--paper);font-family:var(--font-display);font-size:2rem;background:none;border:none;cursor:pointer;z-index:1000;line-height:1}
-.lightbox-close:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
 
 
 /* ============================================================
@@ -293,3 +284,8 @@ body.dark-page .ridge svg path{fill:#1C2B37}
    run slightly smaller than the hero h1 so their typically-longer
    phrases have a better chance of resolving to a clean line break. */
 .page-hero h1{font-size:clamp(2.1rem,4.4vw,3rem)}
+
+/* BuffaLocal pricing cards — the one deliberate exception to the
+   site's no-pricing rule, scoped to #buffalocal only. Price styling
+   echoes the credibility-strip "big" numbers for visual consistency. */
+.card-body .price{font-family:var(--font-display);font-weight:700;font-size:1.8rem;color:var(--berry-a11y);opacity:1;margin:2px 0 0}
