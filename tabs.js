@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', function () {
   function activate(group, tabId) {
     document.querySelectorAll('.tab-btn[data-group="' + group + '"]').forEach(function (b) {
       b.classList.toggle('active', b.dataset.tab === tabId);
+      b.setAttribute('aria-selected', b.dataset.tab === tabId ? 'true' : 'false');
     });
     document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(function (p) {
       p.classList.toggle('active', p.dataset.panel === tabId);
@@ -24,7 +25,16 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   Object.keys(groups).forEach(function (group) {
-    groups[group].forEach(function (btn) {
+    groups[group].forEach(function (btn, i) {
+      // Arrow keys move between tabs in the same group (WAI-ARIA tabs pattern)
+      btn.addEventListener('keydown', function (e) {
+        var list = groups[group], next = null;
+        if (e.key === 'ArrowRight') next = list[(i + 1) % list.length];
+        else if (e.key === 'ArrowLeft') next = list[(i - 1 + list.length) % list.length];
+        else if (e.key === 'Home') next = list[0];
+        else if (e.key === 'End') next = list[list.length - 1];
+        if (next) { e.preventDefault(); next.focus(); next.click(); }
+      });
       btn.addEventListener('click', function () {
         var tabId = btn.dataset.tab;
         activate(group, tabId);

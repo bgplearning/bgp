@@ -6,7 +6,9 @@
 :root{
   --ink:#003D5B; --ink-soft:#30638E;
   --paper:#FBF9F4; --paper-mid:#F0EBE0;
-  --berry:#D1495B; --berry-a11y:#CE3D50; --gold:#EDAE49; --teal:#007587;
+  --berry:#D1495B; --berry-a11y:#C13144; --berry-on-dark:#E28C98; --gold:#EDAE49; --teal:#007587;
+  /* --berry-a11y clears WCAG AA (4.5:1) for small text on both --paper and --paper-mid;
+     --berry-on-dark is the wordmark/accent berry for navy and the BG Petty dark page */
   --line:#D8D0C0;
   --font-display:'Bricolage Grotesque',sans-serif;
   --font-body:'Source Serif 4',Georgia,serif;
@@ -14,13 +16,14 @@
   --w:1100px; --w-text:680px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
 body{font-family:var(--font-body);font-size:1.0625rem;line-height:1.65;color:var(--ink);background:var(--paper)}
-img{max-width:100%;display:block}
+img{max-width:100%;height:auto;display:block}
 a{color:inherit}
 .wrap{max-width:var(--w);margin:0 auto;padding:0 24px}
 .eyebrow{font-family:var(--font-mono);font-size:1rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);display:block;margin-bottom:14px}
@@ -70,12 +73,32 @@ header{position:sticky;top:0;z-index:50;background:rgba(251,249,244,.93);backdro
 .nav-links a{font-family:var(--font-display);font-weight:600;font-size:.9rem;text-decoration:none;opacity:.85;padding:6px 2px;border-bottom:3px solid transparent}
 .nav-links a:hover{opacity:1}
 .nav-links a.active{border-bottom-color:var(--berry);opacity:1}
+.nav-links a.btn{opacity:1}
 .nav-toggle{display:none;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--ink)}
 @media (max-width:900px){
   .nav-toggle{display:block}
   .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--paper);padding:20px 24px;border-bottom:1px solid var(--line);gap:16px}
   .nav-links.open{display:flex}
 }
+
+/* nav dropdown (Services submenu) — hover/focus on desktop,
+   always-expanded inline on mobile since the stacked menu has
+   no hover state to rely on */
+.nav-dropdown{position:relative}
+.dropdown-menu{list-style:none}
+.dropdown-menu li{list-style:none}
+@media (min-width:901px){
+  .nav-dropdown>a::after{content:"\25BE";display:inline-block;margin-left:5px;font-size:.7em;opacity:.7}
+  .dropdown-menu{position:absolute;top:100%;left:0;min-width:200px;margin-top:6px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 14px 30px rgba(0,61,91,.16);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .16s ease,transform .16s ease,visibility .16s;z-index:60}
+  .nav-dropdown:hover .dropdown-menu,.nav-dropdown:focus-within .dropdown-menu{opacity:1;visibility:visible;transform:translateY(0)}
+  .dropdown-menu a{display:block;padding:9px 12px;border-radius:6px;font-size:.88rem;font-weight:600;white-space:nowrap;border-bottom:none!important;opacity:.85}
+  .dropdown-menu a:hover,.dropdown-menu a.active{opacity:1;background:var(--paper-mid)}
+}
+@media (max-width:900px){
+  .dropdown-menu{padding-left:16px;margin-top:10px;display:flex;flex-direction:column;gap:14px}
+}
+body.dark-page .dropdown-menu{background:#1C2B37;border-color:#2A3D4A}
+body.dark-page .dropdown-menu a:hover,body.dark-page .dropdown-menu a.active{background:#243542}
 
 /* page hero (interior pages) */
 .page-hero{padding:72px 0 40px;position:relative;overflow:hidden}
@@ -106,6 +129,10 @@ section.band.dark{background:var(--ink);color:var(--paper)}
 .cred-item .small{font-size:.92rem;opacity:.85;margin-top:6px;display:block}
 .cred-item a{color:inherit}
 @media (max-width:800px){.cred-grid{grid-template-columns:repeat(2,1fr)}}
+/* narrow phones: let grid cells shrink and scale the big numbers so words like
+   "Disciplines" never push the strip wider than the screen */
+.cred-item{min-width:0}
+@media (max-width:480px){.cred-grid{gap:24px 16px}.cred-item .big{font-size:1.45rem}}
 
 /* service grid */
 .svc-grid{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:2px;background:var(--line);border:1px solid var(--line)}
@@ -117,7 +144,8 @@ section.band.dark{background:var(--ink);color:var(--paper)}
 .svc .since{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.1em;color:var(--teal);text-transform:uppercase}
 .svc.lead .since{color:var(--gold)}
 .svc h3{margin:6px 0 12px}
-.svc p{font-size:.98rem;opacity:.9;max-width:46em}
+.svc p{font-size:.98rem;color:#194F6A;max-width:46em}
+.svc.lead p{color:inherit;opacity:.9}
 @media (max-width:800px){.svc-grid{grid-template-columns:1fr}}
 
 /* cards (portfolio/content) */
@@ -133,7 +161,7 @@ section.band.dark{background:var(--ink);color:var(--paper)}
 .card-body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card-body .tag{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
 .card-body h3{font-size:1.15rem}
-.card-body p{font-size:.92rem;opacity:.88}
+.card-body p{font-size:.92rem;color:#1E546D}
 .card-body .card-link{margin-top:auto;font-family:var(--font-display);font-weight:600;font-size:.88rem;color:var(--berry-a11y);text-decoration:none}
 .card-body .card-link:hover{text-decoration:underline}
 @media (max-width:900px){.card-grid{grid-template-columns:1fr 1fr}}
@@ -176,6 +204,7 @@ section.band.dark{background:var(--ink);color:var(--paper)}
 /* footer */
 footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:0}
 .foot-grid{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer .logo span{color:var(--berry-on-dark)}
 .foot-brand p{font-size:.88rem;opacity:.7;margin-top:10px;max-width:26em}
 .foot-links{list-style:none;display:flex;gap:22px;flex-wrap:wrap}
 .foot-links a{font-size:.9rem;opacity:.8;text-decoration:none}
@@ -210,6 +239,9 @@ body.dark-page .nav-toggle{color:#F0EAE0}
   body.dark-page .nav-links{background:#141F29;border-bottom-color:#2A3D4A}
 }
 body.dark-page h1,body.dark-page h2,body.dark-page h3,body.dark-page h4{color:#F5F1E8}
+body.dark-page .logo span{color:var(--berry-on-dark)}
+body.dark-page .eyebrow,body.dark-page .tag{color:var(--gold)}
+body.dark-page .card-body p{color:#F0EAE0;opacity:.88}
 body.dark-page .band.alt{background:#1C2B37}
 body.dark-page .card{background:#1C2B37;border-color:#2A3D4A}
 body.dark-page .card-thumb.contain{background:#1C2B37}
@@ -223,6 +255,8 @@ body.dark-page .ridge svg path{fill:#1C2B37}
 .list-row:hover{padding-left:10px}
 .list-row:last-child{border-bottom:none}
 .list-row h3{margin:0}
+/* process-step lists use h2 (they are the page's sections) but at h3 scale */
+.text-list.steps .list-row h2{font-size:1.3rem;font-weight:600;max-width:none;margin:0}
 .list-row p{font-size:.97rem;opacity:.88;max-width:56em}
 
 /* Kit embedded signup form — keep it visually contained within the
@@ -289,3 +323,8 @@ body.dark-page .ridge svg path{fill:#1C2B37}
    site's no-pricing rule, scoped to #buffalocal only. Price styling
    echoes the credibility-strip "big" numbers for visual consistency. */
 .card-body .price{font-family:var(--font-display);font-weight:700;font-size:1.8rem;color:var(--berry-a11y);opacity:1;margin:2px 0 0}
+
+/* skip link: hidden until focused by keyboard, then slides in above the sticky header */
+.skip-link{position:absolute;left:16px;top:-64px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:6px;font-family:var(--font-display);font-weight:600;font-size:.95rem;text-decoration:none;transition:top .15s ease}
+.skip-link:focus{top:12px;outline:3px solid var(--gold);outline-offset:2px}
+main:focus{outline:none}
